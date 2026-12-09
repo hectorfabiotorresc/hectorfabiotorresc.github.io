@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSPM · Plataformas de los cursos</title>
+<meta name="description" content="Las once plataformas del Técnico en Sonido y Producción Musical: teoría, oído, audio digital, consolas, grabación, producción MIDI y plataformas abiertas. Gratis, en el navegador, en español e inglés.">
+<meta name="theme-color" content="#0b0f17">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<style>
+:root{--fondo:#0b0f17;--fondo2:#111726;--tarjeta:#141b2b;--borde:#232d42;--texto:#e8ecf4;--suave:#9aa6bd;--acento:#f2a541;--radio:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.envoltura{max-width:1240px;margin:0 auto;padding:0 24px}
+[data-l="en"] .es,[data-l="es"] .en{display:none}
+/* cabecera */
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.barra{display:flex;align-items:center;gap:20px;height:64px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.02em}
+.marca svg{width:34px;height:34px}
+.marca small{display:block;font-weight:500;color:var(--suave);font-size:12px;letter-spacing:0}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+nav a{text-decoration:none;color:var(--suave);padding:8px 12px;border-radius:999px;font-size:15px}
+nav a:hover{color:var(--texto);background:rgba(255,255,255,.06)}
+.idioma{display:flex;border:1px solid var(--borde);border-radius:999px;padding:3px;margin-left:8px}
+.idioma button{background:none;border:0;color:var(--suave);font:600 13px system-ui;padding:6px 11px;border-radius:999px;cursor:pointer;min-height:32px}
+.idioma button[aria-pressed="true"]{background:var(--acento);color:#10131a}
+/* portada */
+.portada{position:relative;overflow:hidden;padding:96px 0 72px;isolation:isolate}
+#ondas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.85}
+.portada::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(1000px 500px at 20% 0%,rgba(242,165,65,.12),transparent 60%),radial-gradient(900px 600px at 90% 30%,rgba(124,92,255,.14),transparent 60%),linear-gradient(to bottom,transparent 60%,var(--fondo))}
+.antetitulo{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acento)}
+h1{font-size:clamp(38px,5.4vw,70px);line-height:1.02;margin:18px 0 22px;letter-spacing:-.025em;max-width:15ch;font-weight:820}
+h1 .brillo{background:linear-gradient(90deg,#f2a541,#f472b6 35%,#a78bfa 65%,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lema{font-size:clamp(17px,2vw,21px);color:#c4cde0;max-width:62ch;margin:0 0 34px}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.boton{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:700;min-height:48px}
+.boton.lleno{background:var(--acento);color:#10131a;box-shadow:0 8px 30px rgba(242,165,65,.35)}
+.boton.lleno:hover{transform:translateY(-1px)}
+.boton.linea{border:1px solid #3a4560;color:var(--texto)}
+.boton.linea:hover{background:rgba(255,255,255,.05)}
+.arriba{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.collage{position:relative;height:520px}
+.collage figure{position:absolute;margin:0;border-radius:14px;overflow:hidden;background:#0d1220;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.03),0 0 40px -10px color-mix(in srgb,var(--c) 60%,transparent);animation:flotar 9s ease-in-out infinite}
+.collage img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.collage .papel{background:#fff}.collage .papel img{object-fit:contain;padding:8px}
+.collage figcaption{position:absolute;left:8px;bottom:8px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(11,15,23,.85);color:#fff}
+.collage .c1{width:62%;height:300px;left:0;top:40px;transform:rotate(-4deg)}
+.collage .c2{width:60%;height:230px;right:0;top:0;transform:rotate(3deg);animation-delay:-3s}
+.collage .c3{width:46%;height:210px;left:14%;bottom:10px;transform:rotate(2deg);animation-delay:-5s}
+.collage .c4{width:50%;height:220px;right:2%;bottom:40px;transform:rotate(-2.5deg);animation-delay:-7s}
+@keyframes flotar{50%{translate:0 -10px}}
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px;max-width:900px}
+.cifra{background:rgba(20,27,43,.7);border:1px solid var(--borde);border-radius:16px;padding:16px 18px}
+.cifra b{display:block;font-size:34px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.cifra span{color:var(--suave);font-size:14px}
+/* teclado */
+.teclado{margin-top:40px;display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.teclas{display:flex;gap:4px;height:74px}
+.teclas button{width:30px;border:0;border-radius:0 0 8px 8px;cursor:pointer;background:linear-gradient(#f7f8fb,#d9deea);box-shadow:inset 0 -6px 0 var(--c,#ccc);transition:transform .08s}
+.teclas button:active,.teclas button.suena{transform:translateY(3px);background:var(--c)}
+.teclado p{margin:0;color:var(--suave);font-size:14px;max-width:34ch}
+/* cinta */
+.cinta{overflow:hidden;padding:30px 0 10px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.cinta-pista{display:flex;gap:18px;width:max-content;animation:correr 60s linear infinite}
+.cinta:hover .cinta-pista{animation-play-state:paused}
+.cinta figure{margin:0;width:360px;flex:none;border-radius:14px;overflow:hidden;border:1px solid var(--borde);background:var(--tarjeta);position:relative}
+.cinta img{width:100%;height:210px;object-fit:cover;object-position:top}
+.cinta figcaption{position:absolute;left:10px;bottom:10px;background:rgba(11,15,23,.82);padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+@keyframes correr{to{transform:translateX(-50%)}}
+/* secciones */
+section{padding:72px 0}
+.titular{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin:8px 0 0;letter-spacing:-.02em}
+.titular p{color:var(--suave);max-width:52ch;margin:0}
+.rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.rejilla.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.curso{--c:#f2a541;position:relative;display:flex;flex-direction:column;background:var(--tarjeta);border:1px solid var(--borde);border-radius:var(--radio);overflow:hidden;text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
+.curso:hover,.curso:focus-visible{transform:translateY(-4px);border-color:var(--c);box-shadow:0 18px 50px -12px color-mix(in srgb,var(--c) 55%,transparent);outline:none}
+.vista{position:relative;aspect-ratio:16/9.5;overflow:hidden;background:#0d1220}
+.vista img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .6s}
+.curso:hover .vista img{transform:scale(1.05)}
+.vista.papel{background:#fff}
+.vista.papel img{object-fit:contain;object-position:center;padding:10px}
+.vista::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,var(--tarjeta))}
+.sigla{position:absolute;top:12px;left:12px;z-index:2;background:var(--c);color:#fff;font:800 12.5px/1 system-ui;letter-spacing:.08em;padding:7px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.sigla.osc{color:#10131a}
+.cuerpo{padding:4px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1;position:relative;z-index:1;margin-top:-28px}
+.curso h3{margin:0;font-size:21px;line-height:1.2}
+.curso .nombre-otro{color:var(--suave);font-size:13.5px;margin-top:-6px}
+.curso p{margin:0;color:#c3cbdc;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chips span{font-size:12.5px;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:color-mix(in srgb,var(--c) 70%,#fff);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.entrar{margin-top:auto;padding-top:8px;font-weight:700;color:var(--c);display:flex;align-items:center;gap:6px}
+.entrar i{font-style:normal;transition:transform .2s}
+.curso:hover .entrar i{transform:translateX(4px)}
+#sonido{grid-template-columns:repeat(6,minmax(0,1fr))}#sonido .curso{grid-column:span 2}#sonido .curso:nth-child(n+4){grid-column:span 3}#sonido .curso:nth-child(n+4) .vista{aspect-ratio:16/7.2}
+/* ruta */
+.ruta{display:grid;grid-template-columns:120px repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.ruta .cab{color:var(--suave);font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;padding:6px 4px}
+.ruta .carril{color:var(--suave);font-size:14px;font-weight:600;display:flex;align-items:center}
+.paso{display:block;text-decoration:none;border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--c) 18%,var(--tarjeta));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-weight:650;font-size:14.5px;line-height:1.25}
+.paso small{display:block;color:var(--suave);font-weight:500;margin-top:3px}
+.paso:hover{background:color-mix(in srgb,var(--c) 30%,var(--tarjeta))}
+.vacio{border:1px dashed var(--borde);border-radius:12px;opacity:.45}
+.nota-ruta{color:var(--suave);font-size:14px;margin-top:16px}
+/* método */
+.metodo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.etapa{background:linear-gradient(180deg,var(--tarjeta),#0f1524);border:1px solid var(--borde);border-radius:var(--radio);padding:24px}
+.etapa .num{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:var(--c);color:#10131a;margin-bottom:14px}
+.etapa h3{margin:0 0 6px;font-size:19px}
+.etapa p{margin:0;color:#c3cbdc;font-size:15px}
+.ventajas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.ventaja{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--borde)}
+.ventaja svg{flex:none;width:26px;height:26px;color:var(--acento)}
+.ventaja b{display:block}
+.ventaja span{color:var(--suave);font-size:14px}
+footer{border-top:1px solid var(--borde);padding:36px 0 48px;color:var(--suave);font-size:14px}
+footer .envoltura{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.aparecer{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.aparecer.visto{opacity:1;transform:none}
+@media (max-width:1000px){.arriba{grid-template-columns:1fr}.collage{height:380px;max-width:640px}.rejilla,#sonido{grid-template-columns:repeat(2,minmax(0,1fr))}#sonido .curso,#sonido .curso:nth-child(n+4){grid-column:auto}#sonido .curso:last-child{grid-column:1/-1}.metodo{grid-template-columns:repeat(2,minmax(0,1fr))}.ventajas{grid-template-columns:1fr 1fr}.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}nav a.opc{display:none}}
+@media (max-width:700px){.collage{display:none}#sonido .curso:last-child{grid-column:auto}.rejilla,#sonido,.rejilla.dos,.metodo,.ventajas{grid-template-columns:1fr}.ruta{grid-template-columns:72px repeat(4,minmax(150px,1fr));overflow-x:auto;padding-bottom:8px}.ruta-envoltura{overflow-x:auto}.portada{padding:64px 0 48px}nav a{display:none}.cinta figure{width:260px}.cinta img{height:150px}.envoltura{padding:0 18px}.teclas button{width:26px}}
+@media (prefers-reduced-motion:reduce){.collage figure{animation:none}.cinta-pista{animation:none}.aparecer{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.curso,.vista img{transition:none}}
+</style>
+</head>
+<body data-l="es">
+<header>
+ <div class="envoltura barra">
+  <a class="marca" href="#">
+   <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#141b2b"/><g stroke="#3a4560" stroke-width="2"><path d="M10 22H54M10 29H54M10 36H54M10 43H54"/></g><path d="M8 33c5-14 9-14 13 0s8 14 12 0 8-14 12 0 6 10 11 2" fill="none" stroke="url(#g)" stroke-width="3.4" stroke-linecap="round"/><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#f2a541"/><stop offset=".5" stop-color="#f472b6"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
+   <span>TSPM<small class="es">Sonido y Producción Musical</small><small class="en">Sound and Music Production</small></span>
+  </a>
+  <nav aria-label="Secciones">
+   <a href="#cursos"><span class="es">Cursos</span><span class="en">Courses</span></a>
+   <a class="opc" href="#ruta"><span class="es">Ruta</span><span class="en">Path</span></a>
+   <a class="opc" href="#metodo"><span class="es">Cómo se estudia</span><span class="en">How you study</span></a>
+   <div class="idioma" role="group" aria-label="Idioma / Language">
+    <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+    <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+   </div>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="portada">
+ <canvas id="ondas" aria-hidden="true"></canvas>
+ <div class="envoltura">
+  <div class="arriba"><div>
+  <div class="antetitulo"><span class="es">Técnico en Sonido y Producción Musical</span><span class="en">Sound and Music Production Technician</span></div>
+  <h1><span class="es">Once plataformas para aprender música <span class="brillo">haciéndola sonar</span></span><span class="en">Eleven platforms to learn music <span class="brillo">by making it sound</span></span></h1>
+  <p class="lema"><span class="es">Teoría, oído, audio digital, consolas, grabación, producción MIDI y plataformas abiertas. Cada curso tiene su propia plataforma: explicaciones animadas y narradas, laboratorios que suenan y ejercicios que se corrigen al instante. Todo es gratis, funciona en el navegador y está en español e inglés.</span><span class="en">Theory, ear training, digital audio, consoles, recording, MIDI production and open platforms. Each course has its own platform: animated, narrated explanations, labs that make sound and exercises corrected instantly. Everything is free, runs in the browser and comes in Spanish and English.</span></p>
+  <div class="botones">
+   <a class="boton lleno" href="#cursos"><span class="es">Ver los 11 cursos</span><span class="en">See the 11 courses</span> ↓</a>
+   <a class="boton linea" href="#ruta"><span class="es">Ruta de estudio</span><span class="en">Study path</span></a>
+  </div>
+  </div>
+  <div class="collage" aria-hidden="true">
+   <figure class="c1" style="--c:#FB923C"><img src="img/gm.webp" alt=""><figcaption>GM · Explorador polar</figcaption></figure>
+   <figure class="c2" style="--c:#F472B6"><img src="img/pm.webp" alt=""><figcaption>PM · Caja de ritmos</figcaption></figure>
+   <figure class="c3 papel" style="--c:#C25E00"><img src="img/fund.webp" alt=""><figcaption>FUND · Pentagrama</figcaption></figure>
+   <figure class="c4" style="--c:#A78BFA"><img src="img/x_faust.webp" alt=""><figcaption>PPM · Faust</figcaption></figure>
+  </div></div>
+  <div class="cifras">
+   <div class="cifra"><b data-contar="11">11</b><span class="es">plataformas, una por curso</span><span class="en">platforms, one per course</span></div>
+   <div class="cifra"><b data-contar="2200" data-mas="1">2200+</b><span class="es">videos en español e inglés</span><span class="en">videos in Spanish and English</span></div>
+   <div class="cifra"><b data-contar="44">44</b><span class="es">laboratorios y herramientas en GM, PM y PPM</span><span class="en">labs and tools in GM, PM and PPM</span></div>
+   <div class="cifra"><b>0 $</b><span class="es">sin cuenta y sin instalar nada</span><span class="en">no account, nothing to install</span></div>
+  </div>
+  <div class="teclado">
+   <div class="teclas" id="teclas" aria-label="Teclado de colores"></div>
+   <p><span class="es">Toca las teclas: cada color es un curso. Así empieza todo, escuchando.</span><span class="en">Play the keys: each color is a course. That is how it all starts, by listening.</span></p>
+  </div>
+ </div>
+</section>
+
+<div class="cinta" aria-label="Vistas de las plataformas">
+ <div class="cinta-pista" id="cinta"></div>
+</div>
+
+<section id="cursos">
+ <div class="envoltura">
+  <div class="titular aparecer">
+   <div><div class="antetitulo"><span class="es">Teoría y oído</span><span class="en">Theory and ear</span></div>
+   <h2><span class="es">Leer, escuchar y escribir música</span><span class="en">Read, hear and write music</span></h2></div>
+   <p><span class="es">Seis asignaturas en la plataforma de teoría: pentagrama que suena, piano, taller de ritmo y un entrenador auditivo que se adapta a lo que fallas.</span><span class="en">Six subjects on the theory platform: a staff that sounds, a piano, a rhythm workshop and an ear trainer that adapts to your mistakes.</span></p>
+  </div>
+  <div class="rejilla" id="teoria"></div>
+
+  <div class="titular aparecer" style="margin-top:72px">
+   <div><div class="antetitulo"><span class="es">Sonido y producción</span><span class="en">Sound and production</span></div>
+   <h2><span class="es">Del sonido a la canción publicada</span><span class="en">From sound to the published song</span></h2></div>
+   <p><span class="es">Cinco plataformas con núcleo propio en C++: matemática del audio, consola en vivo, grabación con openDAW, producción MIDI y plataformas abiertas.</span><span class="en">Five platforms with their own C++ core: audio math, a live console, recording with openDAW, MIDI production and open platforms.</span></p>
+  </div>
+  <div class="rejilla" id="sonido"></div>
+ </div>
+</section>
+
+<section id="ruta" style="background:linear-gradient(180deg,transparent,var(--fondo2) 30%,var(--fondo2) 70%,transparent)">
+ <div class="envoltura">
+  <div class="titular aparecer">
+   <div><div class="antetitulo"><span class="es">Ruta</span><span class="en">Path</span></div>
+   <h2><span class="es">Cómo se encadenan los cursos</span><span class="en">How the courses connect</span></h2></div>
+   <p><span class="es">Las asignaturas de teoría y oído van de primero a cuarto semestre. Los cursos de sonido y producción retoman lo aprendido: cada semana de PPM dice qué viene de los cursos anteriores.</span><span class="en">Theory and ear subjects run from first to fourth semester. The sound and production courses build on them: each PPM week says what comes from earlier courses.</span></p>
+  </div>
+  <div class="ruta-envoltura aparecer"><div class="ruta" id="mapa"></div></div>
+  <p class="nota-ruta"><span class="es">El semestre de los cursos de sonido y producción lo fija el plan de estudios de la carrera.</span><span class="en">The semester of the sound and production courses is set by the program's curriculum.</span></p>
+ </div>
+</section>
+
+<section id="metodo">
+ <div class="envoltura">
+  <div class="titular aparecer">
+   <div><div class="antetitulo"><span class="es">Método</span><span class="en">Method</span></div>
+   <h2><span class="es">Cómo se estudia en todas</span><span class="en">How you study on all of them</span></h2></div>
+  </div>
+  <div class="metodo">
+   <div class="etapa aparecer" style="--c:#f2a541"><div class="num">1</div><h3><span class="es">Ver</span><span class="en">Watch</span></h3><p><span class="es">Una explicación animada y narrada en español o inglés, con subtítulos.</span><span class="en">An animated explanation narrated in Spanish or English, with captions.</span></p></div>
+   <div class="etapa aparecer" style="--c:#f472b6"><div class="num">2</div><h3><span class="es">Probar</span><span class="en">Try</span></h3><p><span class="es">Un laboratorio que suena: mueves un control y oyes y ves qué cambia.</span><span class="en">A lab that makes sound: move a control and hear and see what changes.</span></p></div>
+   <div class="etapa aparecer" style="--c:#a78bfa"><div class="num">3</div><h3><span class="es">Practicar</span><span class="en">Practice</span></h3><p><span class="es">Ejercicios con corrección inmediata que explican por qué la respuesta está bien o mal.</span><span class="en">Exercises corrected instantly that explain why an answer is right or wrong.</span></p></div>
+   <div class="etapa aparecer" style="--c:#34d399"><div class="num">4</div><h3><span class="es">Comprobar</span><span class="en">Check</span></h3><p><span class="es">Tu progreso queda en tu navegador y entregas un producto: una lectura, una mezcla, un sitio.</span><span class="en">Your progress stays in your browser and you hand in a product: a reading, a mix, a site.</span></p></div>
+  </div>
+  <div class="ventajas">
+   <div class="ventaja aparecer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><div><b><span class="es">En el navegador</span><span class="en">In the browser</span></b><span><span class="es">Computador, tableta o teléfono, sin instalar nada.</span><span class="en">Computer, tablet or phone, nothing to install.</span></span></div></div>
+   <div class="ventaja aparecer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l4 4-4 4"/></svg><div><b><span class="es">Español e inglés</span><span class="en">Spanish and English</span></b><span><span class="es">Textos, voz y subtítulos en los dos idiomas.</span><span class="en">Text, voice and captions in both languages.</span></span></div></div>
+   <div class="ventaja aparecer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b><span class="es">Sin cuenta</span><span class="en">No account</span></b><span><span class="es">Tu avance se guarda en tu dispositivo y es tuyo.</span><span class="en">Your progress is saved on your device and belongs to you.</span></span></div></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="envoltura">
+  <span><span class="es">Técnico en Sonido y Producción Musical · Universidad de Caldas</span><span class="en">Sound and Music Production Technician · Universidad de Caldas</span></span>
+  <span><span class="es">Plataformas abiertas, gratuitas y bilingües.</span><span class="en">Open, free and bilingual platforms.</span></span>
+ </div>
+</footer>
+
+<script>
+var U = "https://hectorfabiotorresc.github.io/";
+var TEORIA = [
+ {r:"fundamentos-musicales", s:"FUND", c:"#C25E00", sem:1, img:"fund", n:["Fundamentos musicales","Music fundamentals"], d:["Lectura y escritura musical: alturas, ritmo, escalas, intervalos y acordes.","Reading and writing music: pitch, rhythm, scales, intervals and chords."], k:[["36 habilidades","36 skills"],["Pentagrama y piano","Staff and piano"],["Taller de ritmo","Rhythm workshop"]]},
+ {r:"auditivo-basico", s:"OÍDO 1", c:"#1F6FB2", sem:2, img:"eamb", n:["Entrenamiento auditivo y musical básico","Basic ear and musical training"], d:["Intervalos, escalas y ritmo de oído; canto, dictado y primeros pasos del oído técnico.","Intervals, scales and rhythm by ear; singing, dictation and first steps in technical ear training."], k:[["32 habilidades","32 skills"],["Entrenador a medida","Custom trainer"],["Dictado","Dictation"]]},
+ {r:"armonia-basica", s:"ARMONÍA", c:"#6B3FA0", sem:2, img:"aba", n:["Armonía básica aplicada","Applied basic harmony"], d:["Armonía tonal a cuatro voces: enlaces, cadencias, notas de adorno, dominantes secundarias y modulación.","Four-part tonal harmony: voice leading, cadences, non-chord tones, secondary dominants and modulation."], k:[["46 habilidades","46 skills"],["Acordes que suenan","Chords that sound"],["Cuatro voces","Four voices"]]},
+ {r:"auditivo-medio", s:"OÍDO 2", c:"#0E8A6A", sem:3, img:"eamm", n:["Entrenamiento auditivo y musical medio","Intermediate ear and musical training"], d:["Dictado melódico, rítmico y armónico, funciones tonales de oído y oído técnico de dinámica y espacio.","Melodic, rhythmic and harmonic dictation, tonal functions by ear and technical ear training for dynamics and space."], k:[["23 habilidades","23 skills"],["Intervalos","Intervals"],["Oído técnico","Technical ear"]]},
+ {r:"composicion-musical", s:"COMP", c:"#3B4A5A", sem:3, img:"comp", n:["Fundamentos de la composición musical","Foundations of musical composition"], d:["Melodía y notas melódicas, cadencias, acordes extendidos, patrones, modulación y formas para escribir tu propia música.","Melody and melodic tones, cadences, extended chords, patterns, modulation and forms to write your own music."], k:[["41 habilidades","41 skills"],["Escalas y modos","Scales and modes"],["Forma","Form"]]},
+ {r:"auditivo-avanzado", s:"OÍDO 3", c:"#B23A48", sem:4, img:"eama", n:["Entrenamiento auditivo y musical avanzado","Advanced ear and musical training"], d:["Ritmos colombianos y latinoamericanos, modos, jazz, forma y escucha crítica de producciones.","Colombian and Latin American rhythms, modes, jazz, form and critical listening to productions."], k:[["36 habilidades","36 skills"],["Clave y amalgamas","Clave and mixed meters"],["Escucha crítica","Critical listening"]]}
+];
+var SONIDO = [
+ {r:"audio-digital", s:"DA", c:"#F2A541", img:"da", osc:1, n:["Audio Digital","Digital Audio"], d:["La matemática del audio digital con ejemplos que suenan: muestreo, decibeles, filtros, síntesis y espectro, paso a paso.","The math of digital audio with examples that sound: sampling, decibels, filters, synthesis and spectrum, step by step."], k:[["16 semanas","16 weeks"],["Calculadora que explica","Explaining calculator"],["Pure Data · SuperCollider · Sonic Pi","Pure Data · SuperCollider · Sonic Pi"]]},
+ {r:"sonido-en-vivo-y-consolas", s:"CONS", c:"#34D399", img:"cons", osc:1, n:["Sonido en vivo y manejo de consolas","Live sound and console operation"], d:["Una consola digital que suena en el navegador: ganancia, ecualización, dinámica, monitores y la práctica en C++.","A digital console that sounds in the browser: gain, EQ, dynamics, monitors and practice in C++."], k:[["Consola de práctica","Practice console"],["Práctica en C++","C++ practice"],["Escenarios reales","Real scenarios"]]},
+ {r:"grabacion-musical", s:"GM", c:"#FB923C", img:"gm", osc:1, n:["Grabación musical","Music recording"], d:["Grabar, editar, mezclar y masterizar con openDAW: sala, micrófonos, fase, comping, mezcla y entrega.","Record, edit, mix and master with openDAW: room, microphones, phase, comping, mixing and delivery."], k:[["17 laboratorios","17 labs"],["openDAW","openDAW"],["Plugins WebCLAP propios","Own WebCLAP plugins"]]},
+ {r:"produccion-midi", s:"PM", c:"#F472B6", img:"pm", osc:1, n:["Producción musical MIDI","MIDI music production"], d:["Producir con MIDI desde la primera semana: piano roll, caja de ritmos, arpegiador, acordes, bajos, sinte, sampler y mezcla.","Produce with MIDI from week one: piano roll, drum machine, arpeggiator, chords, bass lines, synth, sampler and mixing."], k:[["14 herramientas","14 tools"],["Caja de ritmos","Drum machine"],["Tu teclado MIDI","Your MIDI keyboard"]]},
+ {r:"plataformas-produccion", s:"PPM", c:"#A78BFA", img:"ppm", osc:1, n:["Plataformas de producción musical","Music production platforms"], d:["Producir, ensayar en línea y publicar con plataformas abiertas: openDAW, Strudel, Faust, Jamulus, SonoBus y Faircamp.","Produce, rehearse online and publish with open platforms: openDAW, Strudel, Faust, Jamulus, SonoBus and Faircamp."], k:[["13 laboratorios","13 labs"],["57 plataformas","57 platforms"],["Strudel · Faust","Strudel · Faust"]]}
+];
+var CINTA = [["gm","Explorador polar · GM"],["x_faust","Faust en el navegador · PPM"],["pm","Caja de ritmos · PM"],["fund","Pentagrama y piano · FUND"],["x_fase","Laboratorio de fase · GM"],["da","Seno y coseno · DA"],["cons","Consola de práctica · CONS"],["ppm","Patrones · PPM"],["eama","Taller de ritmo · OÍDO 3"],["x_sinte","Sintetizador · PM"],["x_sala","Sala acústica · GM"],["x_calc","Calculadora · DA"]];
+
+function esc(t){return String(t).replace(/[&<>"]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m];});}
+function bi(par){return '<span class="es">'+esc(par[0])+'</span><span class="en">'+esc(par[1])+'</span>';}
+function tarjeta(x, papel){
+ return '<a class="curso aparecer" style="--c:'+x.c+'" href="'+U+x.r+'/">'+
+  '<div class="vista'+(papel?' papel':'')+'"><span class="sigla'+(x.osc?' osc':'')+'">'+esc(x.s)+'</span><img src="img/'+x.img+'.webp" alt="" loading="lazy" decoding="async"></div>'+
+  '<div class="cuerpo"><h3>'+bi(x.n)+'</h3><div class="nombre-otro">'+bi([x.n[1],x.n[0]])+'</div><p>'+bi(x.d)+'</p>'+
+  '<div class="chips">'+x.k.map(function(k){return '<span>'+bi(k)+'</span>';}).join("")+'</div>'+
+  '<div class="entrar">'+bi(["Entrar a la plataforma","Open the platform"])+' <i>→</i></div></div></a>';
+}
+document.getElementById("teoria").innerHTML = TEORIA.map(function(x){return tarjeta(x,true);}).join("");
+document.getElementById("sonido").innerHTML = SONIDO.map(function(x){return tarjeta(x,false);}).join("");
+var cinta = CINTA.concat(CINTA).map(function(c){return '<figure><img src="img/'+c[0]+'.webp" alt="" loading="lazy" decoding="async"><figcaption>'+esc(c[1])+'</figcaption></figure>';}).join("");
+document.getElementById("cinta").innerHTML = cinta;
+
+// mapa de la ruta
+(function(){
+ var h = '<div></div>';
+ for (var s=1;s<=4;s++) h += '<div class="cab">'+bi(["Semestre "+s,"Semester "+s])+'</div>';
+ var carriles = [[["Teoría","Theory"],["FUND"],["ARMONÍA"],["COMP"],[]],[["Oído","Ear"],[],["OÍDO 1"],["OÍDO 2"],["OÍDO 3"]]];
+ function paso(sig){var x=TEORIA.filter(function(t){return t.s===sig;})[0];return '<a class="paso" style="--c:'+x.c+'" href="'+U+x.r+'/">'+esc(x.s)+'<small>'+bi(x.n)+'</small></a>';}
+ carriles.forEach(function(c){h += '<div class="carril">'+bi(c[0])+'</div>'; for (var i=1;i<=4;i++) h += c[i].length ? paso(c[i][0]) : '<div class="vacio"></div>';});
+ h += '<div class="carril">'+bi(["Sonido","Sound"])+'</div><div style="grid-column:span 4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">'+
+  SONIDO.map(function(x){return '<a class="paso" style="--c:'+x.c+'" href="'+U+x.r+'/">'+esc(x.s)+'<small>'+bi(x.n)+'</small></a>';}).join("")+'</div>';
+ document.getElementById("mapa").innerHTML = h;
+})();
+
+// idioma
+function idioma(l){
+ document.body.setAttribute("data-l", l); document.documentElement.lang = l;
+ document.querySelectorAll("[data-idioma]").forEach(function(b){b.setAttribute("aria-pressed", String(b.getAttribute("data-idioma")===l));});
+ document.title = l==="en" ? "TSPM · Course platforms" : "TSPM · Plataformas de los cursos";
+ try{localStorage.setItem("tspm-inicio-idioma", l);}catch(e){}
+}
+document.querySelectorAll("[data-idioma]").forEach(function(b){b.addEventListener("click",function(){idioma(b.getAttribute("data-idioma"));});});
+var guardado = null; try{guardado = localStorage.getItem("tspm-inicio-idioma");}catch(e){}
+idioma(guardado === "en" ? "en" : "es");
+
+// aparecer al desplazarse
+var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if ("IntersectionObserver" in window && !quieto){
+ var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visto"); io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
+ document.querySelectorAll(".aparecer").forEach(function(el){io.observe(el);});
+} else document.querySelectorAll(".aparecer").forEach(function(el){el.classList.add("visto");});
+// respaldo: si el observador no avisa (pestaña en segundo plano, salto con el índice), se muestra al desplazarse o a los 4 s
+function revisar(){ var h = window.innerHeight; document.querySelectorAll(".aparecer:not(.visto)").forEach(function(el){ if (el.getBoundingClientRect().top < h*1.05) el.classList.add("visto"); }); }
+window.addEventListener("scroll", revisar, {passive:true}); window.addEventListener("hashchange", function(){ setTimeout(revisar, 60); });
+setTimeout(function(){ document.querySelectorAll(".aparecer").forEach(function(el){el.classList.add("visto");}); }, 4000);
+
+// contadores
+document.querySelectorAll("[data-contar]").forEach(function(el){
+ var fin = +el.getAttribute("data-contar"), mas = el.hasAttribute("data-mas") ? "+" : "";
+ if (quieto) return; var t0 = null;
+ function paso(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/1400), v=Math.round(fin*(1-Math.pow(1-p,3))); el.textContent = v.toLocaleString("es-CO")+(p===1?mas:""); if(p<1) requestAnimationFrame(paso); }
+ requestAnimationFrame(paso);
+ setTimeout(function(){ el.textContent = fin.toLocaleString("es-CO")+mas; }, 1800);
+});
+
+// ondas de fondo (colores de los cursos)
+(function(){
+ var cv = document.getElementById("ondas"), cx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio||1), W=0, H=0;
+ var cols = TEORIA.concat(SONIDO).map(function(x){return x.c;});
+ function medir(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+ medir(); window.addEventListener("resize", medir);
+ var visible = true; document.addEventListener("visibilitychange",function(){visible=!document.hidden;});
+ function dibujar(t){
+  cx.clearRect(0,0,W,H);
+  for (var i=0;i<cols.length;i++){
+   var f = 0.0018+i*0.00023, a = 18+i*3.2, y0 = H*0.30+i*H*0.042, fase = t*0.00025*(1+i*0.11)+i;
+   cx.beginPath();
+   for (var x=0;x<=W;x+=8){ var y = y0 + Math.sin(x*f+fase)*a + Math.sin(x*f*2.3-fase*1.4)*a*0.35; if(x===0) cx.moveTo(x,y); else cx.lineTo(x,y); }
+   cx.strokeStyle = cols[i]; cx.globalAlpha = 0.22; cx.lineWidth = 1.6; cx.stroke();
+  }
+  cx.globalAlpha = 1;
+ }
+ if (quieto){ dibujar(0); return; }
+ (function bucle(t){ if (visible) dibujar(t); requestAnimationFrame(bucle); })(0);
+})();
+
+// teclado de colores (un solo AudioContext, creado al primer toque)
+(function(){
+ var ac = null, cont = document.getElementById("teclas");
+ var todos = TEORIA.concat(SONIDO), notas = [261.63,293.66,329.63,349.23,392,440,493.88,523.25,587.33,659.25,698.46];
+ todos.forEach(function(x,i){
+  var b = document.createElement("button"); b.type="button"; b.style.setProperty("--c", x.c);
+  b.setAttribute("aria-label", x.s+" · "+x.n[0]); b.title = x.n[0];
+  b.addEventListener("pointerdown", function(){ tocar(notas[i], b); });
+  b.addEventListener("keydown", function(e){ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); tocar(notas[i], b);} });
+  cont.appendChild(b);
+ });
+ function tocar(f, b){
+  try{
+   if(!ac) ac = new (window.AudioContext||window.webkitAudioContext)();
+   if(ac.state==="suspended") ac.resume();
+   var t = ac.currentTime, o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+   o.type="triangle"; o.frequency.value=f; o2.type="sine"; o2.frequency.value=f*2;
+   g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.18,t+0.01); g.gain.exponentialRampToValueAtTime(0.0008,t+1.4);
+   o.connect(g); o2.connect(g); g.connect(ac.destination); o.start(t); o2.start(t); o.stop(t+1.5); o2.stop(t+1.5);
+  }catch(e){}
+  b.classList.add("suena"); setTimeout(function(){b.classList.remove("suena");},160);
+ }
+ document.addEventListener("visibilitychange",function(){ if(document.hidden && ac && ac.state==="running") ac.suspend(); });
+ window.addEventListener("pagehide",function(){ if(ac) ac.suspend(); });
+})();
+</script>
+</body>
+</html>
