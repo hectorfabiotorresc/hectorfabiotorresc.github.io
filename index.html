@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TSPM · Plataformas de los cursos</title>
-<meta name="description" content="Las quince plataformas del Técnico en Sonido y Producción Musical: teoría, oído, audio digital, consolas, grabación, producción MIDI, plataformas abiertas y marketing digital. Gratis, en el navegador, en español e inglés.">
+<title>MPSD · Maestría en Producción Musical y Diseño Sonoro</title>
+<meta name="description" content="Las quince plataformas de la Maestría en Producción Musical y Diseño Sonoro (programa en formulación): teoría, oído, audio digital, consolas, grabación, producción MIDI, plataformas abiertas, marketing digital, Open Sound Control, oído crítico y diseño sonoro. Gratis, en el navegador, en español e inglés.">
 <meta name="theme-color" content="#0b0f17">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <style>
@@ -97,15 +97,28 @@ h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin:8px 0 0;letter-spaci
 .entrar{margin-top:auto;padding-top:8px;font-weight:700;color:var(--c);display:flex;align-items:center;gap:6px}
 .entrar i{font-style:normal;transition:transform .2s}
 .curso:hover .entrar i{transform:translateX(4px)}
-#sonido{grid-template-columns:repeat(6,minmax(0,1fr))}#sonido .curso{grid-column:span 2}#sonido .curso:nth-child(n+4){grid-column:span 3}#sonido .curso:nth-child(n+4) .vista{aspect-ratio:16/7.2}
+#oido{grid-template-columns:repeat(2,minmax(0,1fr))}
+#industria,#diseno{grid-template-columns:minmax(0,1fr)}#industria .curso,#diseno .curso{flex-direction:row}#industria .vista,#diseno .vista{flex:0 0 46%;aspect-ratio:auto;min-height:270px}#industria .vista::after,#diseno .vista::after{display:none}#industria .cuerpo,#diseno .cuerpo{margin-top:0;padding:24px}
 /* ruta */
-.ruta{display:grid;grid-template-columns:120px repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
-.ruta .cab{color:var(--suave);font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;padding:6px 4px}
-.ruta .carril{color:var(--suave);font-size:14px;font-weight:600;display:flex;align-items:center}
+.plan-tabla{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+.plan-tabla .cab{font-weight:700;font-size:16px;padding:4px 2px 6px;border-bottom:2px solid var(--borde)}
+.plan-tabla .carril{display:flex;flex-direction:column;justify-content:center;font-size:15px}
+.plan-tabla .carril small{color:var(--suave);font-size:13px}
+.celda{display:flex;flex-direction:column;gap:8px}
+.celda .paso{flex:1}
+.celda.nada{border-radius:12px;background:rgba(255,255,255,.018)}
+.celda.total{font-weight:700;padding:12px 2px;border-top:2px solid var(--borde)}
+.carril.total{border-top:2px solid var(--borde);padding:12px 0}
+.plan-movil{display:none}
+.sem{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.sem h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2px;font-size:20px}
+.sem h3 small{color:var(--suave);font-weight:500;font-size:14px}
+.plan-total{font-weight:700;border-top:2px solid var(--borde);padding-top:12px;margin:0}
 .paso{display:block;text-decoration:none;border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--c) 18%,var(--tarjeta));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-weight:650;font-size:14.5px;line-height:1.25}
 .paso small{display:block;color:var(--suave);font-weight:500;margin-top:3px}
-.paso:hover{background:color-mix(in srgb,var(--c) 30%,var(--tarjeta))}
-.vacio{border:1px dashed var(--borde);border-radius:12px;opacity:.45}
+.paso.sin{background:transparent;border:1px dashed color-mix(in srgb,var(--c) 60%,var(--borde))}
+a.paso:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+a.paso:hover{background:color-mix(in srgb,var(--c) 30%,var(--tarjeta))}
 .nota-ruta{color:var(--suave);font-size:14px;margin-top:16px}
 /* método */
 .metodo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -122,8 +135,9 @@ footer{border-top:1px solid var(--borde);padding:36px 0 48px;color:var(--suave);
 footer .envoltura{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .aparecer{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .aparecer.visto{opacity:1;transform:none}
-@media (max-width:1000px){.arriba{grid-template-columns:1fr}.collage{height:380px;max-width:640px}.rejilla,#sonido{grid-template-columns:repeat(2,minmax(0,1fr))}#sonido .curso,#sonido .curso:nth-child(n+4){grid-column:auto}#sonido .curso:last-child{grid-column:1/-1}.metodo{grid-template-columns:repeat(2,minmax(0,1fr))}.ventajas{grid-template-columns:1fr 1fr}.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}nav a.opc{display:none}}
-@media (max-width:700px){.collage{display:none}#sonido .curso:last-child{grid-column:auto}.rejilla,#sonido,.rejilla.dos,.metodo,.ventajas{grid-template-columns:1fr}.ruta{grid-template-columns:72px repeat(4,minmax(150px,1fr));overflow-x:auto;padding-bottom:8px}.ruta-envoltura{overflow-x:auto}.portada{padding:64px 0 48px}nav a{display:none}.cinta figure{width:260px}.cinta img{height:150px}.envoltura{padding:0 18px}.teclas button{width:26px}}
+@media (max-width:1000px){.arriba{grid-template-columns:1fr}.collage{height:380px;max-width:640px}.rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}.metodo{grid-template-columns:repeat(2,minmax(0,1fr))}.ventajas{grid-template-columns:1fr 1fr}.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}nav a.opc{display:none}}
+@media (max-width:860px){.plan-tabla{display:none}.plan-movil{display:block}}
+@media (max-width:700px){.collage{display:none}.rejilla,#oido,.rejilla.dos,.metodo,.ventajas{grid-template-columns:1fr}#industria .curso,#diseno .curso{flex-direction:column}#industria .vista,#diseno .vista{flex:none;aspect-ratio:16/9.5;min-height:0}.portada{padding:64px 0 48px}nav a{display:none}.cinta figure{width:260px}.cinta img{height:150px}.envoltura{padding:0 18px}.teclas button{width:26px}.marca small{font-size:11px;line-height:1.2}}
 @media (prefers-reduced-motion:reduce){.collage figure{animation:none}.cinta-pista{animation:none}.aparecer{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.curso,.vista img{transition:none}}
 </style>
 </head>
@@ -132,11 +146,11 @@ footer .envoltura{display:flex;justify-content:space-between;gap:20px;flex-wrap:
  <div class="envoltura barra">
   <a class="marca" href="#">
    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#141b2b"/><g stroke="#3a4560" stroke-width="2"><path d="M10 22H54M10 29H54M10 36H54M10 43H54"/></g><path d="M8 33c5-14 9-14 13 0s8 14 12 0 8-14 12 0 6 10 11 2" fill="none" stroke="url(#g)" stroke-width="3.4" stroke-linecap="round"/><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#f2a541"/><stop offset=".5" stop-color="#f472b6"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
-   <span>TSPM<small class="es">Sonido y Producción Musical</small><small class="en">Sound and Music Production</small></span>
+   <span>MPSD<small class="es">Producción Musical y Diseño Sonoro</small><small class="en">Music Production and Sound Design</small></span>
   </a>
   <nav aria-label="Secciones">
    <a href="#cursos"><span class="es">Cursos</span><span class="en">Courses</span></a>
-   <a class="opc" href="#ruta"><span class="es">Ruta</span><span class="en">Path</span></a>
+   <a class="opc" href="#ruta"><span class="es">Recorrido académico</span><span class="en">Academic path</span></a>
    <a class="opc" href="#metodo"><span class="es">Cómo se estudia</span><span class="en">How you study</span></a>
    <div class="idioma" role="group" aria-label="Idioma / Language">
     <button type="button" data-idioma="es" aria-pressed="true">ES</button>
@@ -151,12 +165,12 @@ footer .envoltura{display:flex;justify-content:space-between;gap:20px;flex-wrap:
  <canvas id="ondas" aria-hidden="true"></canvas>
  <div class="envoltura">
   <div class="arriba"><div>
-  <div class="antetitulo"><span class="es">Técnico en Sonido y Producción Musical</span><span class="en">Sound and Music Production Technician</span></div>
+  <div class="antetitulo"><span class="es">Maestría en Producción Musical y Diseño Sonoro</span><span class="en">Master in Music Production and Sound Design</span></div>
   <h1><span class="es">Quince plataformas para aprender música <span class="brillo">haciéndola sonar</span></span><span class="en">Fifteen platforms to learn music <span class="brillo">by making it sound</span></span></h1>
-  <p class="lema"><span class="es">Teoría, oído, audio digital, consolas, grabación, producción MIDI, plataformas abiertas, marketing digital, Open Sound Control, audio perceptual y, en la maestría, diseño sonoro. Cada curso tiene su propia plataforma: explicaciones animadas y narradas, laboratorios que suenan y ejercicios que se corrigen al instante. Todo es gratis, funciona en el navegador y está en español e inglés.</span><span class="en">Theory, ear training, digital audio, consoles, recording, MIDI production, open platforms, digital marketing, Open Sound Control, perceptual audio and, at master’s level, sound design. Each course has its own platform: animated, narrated explanations, labs that make sound and exercises corrected instantly. Everything is free, runs in the browser and comes in Spanish and English.</span></p>
+  <p class="lema"><span class="es">Teoría, oído, audio digital, consolas, grabación, producción MIDI, plataformas abiertas, marketing digital, Open Sound Control, oído crítico y diseño sonoro. Cada curso tiene su propia plataforma: explicaciones animadas y narradas, laboratorios que suenan y ejercicios que se corrigen al instante. Todo es gratis, funciona en el navegador y está en español e inglés.</span><span class="en">Theory, ear training, digital audio, consoles, recording, MIDI production, open platforms, digital marketing, Open Sound Control, critical listening and sound design. Each course has its own platform: animated, narrated explanations, labs that make sound and exercises corrected instantly. Everything is free, runs in the browser and comes in Spanish and English.</span></p>
   <div class="botones">
    <a class="boton lleno" href="#cursos"><span class="es">Ver los 15 cursos</span><span class="en">See the 15 courses</span> ↓</a>
-   <a class="boton linea" href="#ruta"><span class="es">Ruta de estudio</span><span class="en">Study path</span></a>
+   <a class="boton linea" href="#ruta"><span class="es">Recorrido académico</span><span class="en">Academic path</span></a>
   </div>
   </div>
   <div class="collage" aria-hidden="true">
@@ -182,47 +196,51 @@ footer .envoltura{display:flex;justify-content:space-between;gap:20px;flex-wrap:
  <div class="cinta-pista" id="cinta"></div>
 </div>
 
-<section id="cursos">
+<section id="ruta">
  <div class="envoltura">
   <div class="titular aparecer">
-   <div><div class="antetitulo"><span class="es">Teoría y oído</span><span class="en">Theory and ear</span></div>
-   <h2><span class="es">Leer, escuchar y escribir música</span><span class="en">Read, hear and write music</span></h2></div>
-   <p><span class="es">Seis asignaturas en la plataforma de teoría: pentagrama que suena, piano, taller de ritmo y un entrenador auditivo que se adapta a lo que fallas.</span><span class="en">Six subjects on the theory platform: a staff that sounds, a piano, a rhythm workshop and an ear trainer that adapts to your mistakes.</span></p>
+   <div><div class="antetitulo"><span class="es">Recorrido académico</span><span class="en">Academic path</span></div>
+   <h2><span class="es">Cuatro semestres, 50 créditos</span><span class="en">Four semesters, 50 credits</span></h2></div>
+   <p><span class="es">Maestría de profundización. Toca una asignatura para entrar a su plataforma; las de borde punteado aún no tienen una.</span><span class="en">A professional, practice-based master. Tap a course to open its platform; the ones with a dashed border do not have one yet.</span></p>
   </div>
-  <div class="rejilla" id="teoria"></div>
-
-  <div class="titular aparecer" style="margin-top:72px">
-   <div><div class="antetitulo"><span class="es">Sonido y producción</span><span class="en">Sound and production</span></div>
-   <h2><span class="es">Del sonido a la canción publicada</span><span class="en">From sound to the published song</span></h2></div>
-   <p><span class="es">Siete plataformas con núcleo propio en C++: matemática del audio, consola en vivo, grabación con openDAW, producción MIDI, plataformas abiertas, Open Sound Control y el entrenador de oído técnico de Audio Perceptual.</span><span class="en">Seven platforms with their own C++ core: audio math, a live console, recording with openDAW, MIDI production, open platforms, Open Sound Control and the Perceptual Audio technical ear trainer.</span></p>
-  </div>
-  <div class="rejilla" id="sonido"></div>
-
-  <div class="titular aparecer" style="margin-top:72px">
-   <div><div class="antetitulo"><span class="es">Industria y difusión</span><span class="en">Industry and outreach</span></div>
-   <h2><span class="es">De la canción publicada a tu público</span><span class="en">From the published song to your audience</span></h2></div>
-   <p><span class="es">Marca, lanzamiento, contenido, campañas y métricas para vivir de la música, con laboratorios propios y tutoriales de los sitios reales.</span><span class="en">Brand, release, content, campaigns and metrics to make a living from music, with our own labs and tutorials of the real sites.</span></p>
-  </div>
-  <div class="rejilla" id="industria"></div>
-
-  <div class="titular aparecer" style="margin-top:72px">
-   <div><div class="antetitulo"><span class="es">Maestría</span><span class="en">Master’s</span></div>
-   <h2><span class="es">Diseñar lo que el oído le hace ver al ojo</span><span class="en">Design what the ear makes the eye see</span></h2></div>
-   <p><span class="es">Escucha, escena audiovisual, TouchDesigner y plugins en C++ en un solo proyecto de creación.</span><span class="en">Listening, audiovisual scenes, TouchDesigner and C++ plugins in one creative project.</span></p>
-  </div>
-  <div class="rejilla" id="maestria"></div>
+  <div class="plan aparecer" id="plan"></div>
+  <p class="nota-ruta"><span class="es">Electivas: <span id="electivas-es"></span>. Se cursan 4 créditos entre las cuatro.</span><span class="en">Electives: <span id="electivas-en"></span>. Students take 4 credits among the four.</span></p>
+  <p class="nota-ruta"><span class="es">Un crédito equivale a 48 horas de trabajo del estudiante. Programa en formulación: el plan queda en firme con la aprobación de la universidad y el registro calificado.</span><span class="en">One credit is 48 hours of student work. Program in development: the curriculum becomes final once the university approves it and the Ministry grants its registration.</span></p>
  </div>
 </section>
 
-<section id="ruta" style="background:linear-gradient(180deg,transparent,var(--fondo2) 30%,var(--fondo2) 70%,transparent)">
+<section id="cursos">
  <div class="envoltura">
   <div class="titular aparecer">
-   <div><div class="antetitulo"><span class="es">Ruta</span><span class="en">Path</span></div>
-   <h2><span class="es">Cómo se encadenan los cursos</span><span class="en">How the courses connect</span></h2></div>
-   <p><span class="es">Las asignaturas de teoría y oído van de primero a cuarto semestre. Los cursos de sonido y producción retoman lo aprendido: cada semana de PPM dice qué viene de los cursos anteriores.</span><span class="en">Theory and ear subjects run from first to fourth semester. The sound and production courses build on them: each PPM week says what comes from earlier courses.</span></p>
+   <div><div class="antetitulo"><span class="es">Teoría musical · 6 créditos</span><span class="en">Music theory · 6 credits</span></div>
+   <h2><span class="es">Leer y escribir música</span><span class="en">Read and write music</span></h2></div>
+   <p><span class="es">Tres asignaturas con un pentagrama que suena, un piano y ejercicios que se corrigen al instante.</span><span class="en">Three courses with a staff that sounds, a piano and exercises corrected instantly.</span></p>
   </div>
-  <div class="ruta-envoltura aparecer"><div class="ruta" id="mapa"></div></div>
-  <p class="nota-ruta"><span class="es">El semestre de los cursos de sonido y producción lo fija el plan de estudios de la carrera.</span><span class="en">The semester of the sound and production courses is set by the program's curriculum.</span></p>
+  <div class="rejilla" id="teoria"></div>
+  <div class="titular aparecer" style="margin-top:72px">
+   <div><div class="antetitulo"><span class="es">Oído · 8 créditos</span><span class="en">Ear training · 8 credits</span></div>
+   <h2><span class="es">Reconocer lo que suena</span><span class="en">Recognize what you hear</span></h2></div>
+   <p><span class="es">Del intervalo y el ritmo a la escucha técnica: un entrenador que se adapta a lo que fallas y un juego de 310 niveles.</span><span class="en">From intervals and rhythm to technical listening: a trainer that adapts to your mistakes and a 310-level game.</span></p>
+  </div>
+  <div class="rejilla" id="oido"></div>
+  <div class="titular aparecer" style="margin-top:72px">
+   <div><div class="antetitulo"><span class="es">Sonido · 18 créditos</span><span class="en">Sound · 18 credits</span></div>
+   <h2><span class="es">Del sonido a la canción publicada</span><span class="en">From sound to the published song</span></h2></div>
+   <p><span class="es">Seis plataformas con núcleo propio en C++: matemática del audio, grabación con openDAW, producción MIDI, Open Sound Control, plataformas abiertas y una consola en vivo.</span><span class="en">Six platforms with their own C++ core: audio math, recording with openDAW, MIDI production, Open Sound Control, open platforms and a live console.</span></p>
+  </div>
+  <div class="rejilla" id="sonido"></div>
+  <div class="titular aparecer" style="margin-top:72px">
+   <div><div class="antetitulo"><span class="es">Industria · 4 créditos</span><span class="en">Industry · 4 credits</span></div>
+   <h2><span class="es">De la canción publicada a tu público</span><span class="en">From the published song to your audience</span></h2></div>
+   <p><span class="es">Marca, lanzamiento, contenido, campañas y métricas para vivir de la música. La asignatura de Propiedad intelectual completa el módulo y aún no tiene plataforma.</span><span class="en">Brand, release, content, campaigns and metrics to make a living from music. The Intellectual property course completes the module and has no platform yet.</span></p>
+  </div>
+  <div class="rejilla" id="industria"></div>
+  <div class="titular aparecer" style="margin-top:72px">
+   <div><div class="antetitulo"><span class="es">Diseño Sonoro · 4 créditos</span><span class="en">Sound Design · 4 credits</span></div>
+   <h2><span class="es">Diseñar lo que el oído le hace ver al ojo</span><span class="en">Design what the ear makes the eye see</span></h2></div>
+   <p><span class="es">Escucha, escena audiovisual, TouchDesigner y plugins en C++ en un solo proyecto de creación.</span><span class="en">Listening, audiovisual scenes, TouchDesigner and C++ plugins in one creative project.</span></p>
+  </div>
+  <div class="rejilla" id="diseno"></div>
  </div>
 </section>
 
@@ -249,37 +267,52 @@ footer .envoltura{display:flex;justify-content:space-between;gap:20px;flex-wrap:
 
 <footer>
  <div class="envoltura">
-  <span><span class="es">Técnico en Sonido y Producción Musical · Universidad de Caldas</span><span class="en">Sound and Music Production Technician · Universidad de Caldas</span></span>
+  <span><span class="es">Maestría en Producción Musical y Diseño Sonoro · programa en formulación · Universidad de Caldas</span><span class="en">Master in Music Production and Sound Design · program in development · Universidad de Caldas</span></span>
   <span><span class="es">Plataformas abiertas, gratuitas y bilingües.</span><span class="en">Open, free and bilingual platforms.</span></span>
  </div>
 </footer>
 
 <script>
 var U = "https://hectorfabiotorresc.github.io/";
+// Fuente: «Master MPSD.xlsx» (profesor, 16-12-2026). sem = semestre, cr = créditos.
 var TEORIA = [
- {r:"fundamentos-musicales", s:"FUND", c:"#C25E00", sem:1, img:"fund", n:["Fundamentos musicales","Music fundamentals"], d:["Lectura y escritura musical: alturas, ritmo, escalas, intervalos y acordes.","Reading and writing music: pitch, rhythm, scales, intervals and chords."], k:[["36 habilidades","36 skills"],["Pentagrama y piano","Staff and piano"],["Taller de ritmo","Rhythm workshop"]]},
- {r:"auditivo-basico", s:"OÍDO 1", c:"#1F6FB2", sem:2, img:"eamb", n:["Entrenamiento auditivo y musical básico","Basic ear and musical training"], d:["Intervalos, escalas y ritmo de oído; canto, dictado y primeros pasos del oído técnico.","Intervals, scales and rhythm by ear; singing, dictation and first steps in technical ear training."], k:[["32 habilidades","32 skills"],["Entrenador a medida","Custom trainer"],["Dictado","Dictation"]]},
- {r:"armonia-basica", s:"ARMONÍA", c:"#6B3FA0", sem:2, img:"aba", n:["Armonía básica aplicada","Applied basic harmony"], d:["Armonía tonal a cuatro voces: enlaces, cadencias, notas de adorno, dominantes secundarias y modulación.","Four-part tonal harmony: voice leading, cadences, non-chord tones, secondary dominants and modulation."], k:[["46 habilidades","46 skills"],["Acordes que suenan","Chords that sound"],["Cuatro voces","Four voices"]]},
- {r:"auditivo-medio", s:"OÍDO 2", c:"#0E8A6A", sem:3, img:"eamm", n:["Entrenamiento auditivo y musical medio","Intermediate ear and musical training"], d:["Dictado melódico, rítmico y armónico, funciones tonales de oído y oído técnico de dinámica y espacio.","Melodic, rhythmic and harmonic dictation, tonal functions by ear and technical ear training for dynamics and space."], k:[["23 habilidades","23 skills"],["Intervalos","Intervals"],["Oído técnico","Technical ear"]]},
- {r:"composicion-musical", s:"COMP", c:"#3B4A5A", sem:3, img:"comp", n:["Fundamentos de la composición musical","Foundations of musical composition"], d:["Melodía y notas melódicas, cadencias, acordes extendidos, patrones, modulación y formas para escribir tu propia música.","Melody and melodic tones, cadences, extended chords, patterns, modulation and forms to write your own music."], k:[["41 habilidades","41 skills"],["Escalas y modos","Scales and modes"],["Forma","Form"]]},
- {r:"auditivo-avanzado", s:"OÍDO 3", c:"#B23A48", sem:4, img:"eama", n:["Entrenamiento auditivo y musical avanzado","Advanced ear and musical training"], d:["Ritmos colombianos y latinoamericanos, modos, jazz, forma y escucha crítica de producciones.","Colombian and Latin American rhythms, modes, jazz, form and critical listening to productions."], k:[["36 habilidades","36 skills"],["Clave y amalgamas","Clave and mixed meters"],["Escucha crítica","Critical listening"]]}
+ {r:"fundamentos-musicales", sem:1, cr:2, s:"FUND", c:"#C25E00", img:"fund", n:["Fundamentos musicales","Music fundamentals"], d:["Lectura y escritura musical: alturas, ritmo, escalas, intervalos y acordes.","Reading and writing music: pitch, rhythm, scales, intervals and chords."], k:[["36 habilidades","36 skills"],["Pentagrama y piano","Staff and piano"],["Taller de ritmo","Rhythm workshop"]]},
+ {r:"armonia-basica", sem:2, cr:2, s:"ARMONÍA", c:"#6B3FA0", img:"aba", n:["Armonía","Harmony"], d:["Armonía tonal a cuatro voces: enlaces, cadencias, notas de adorno, dominantes secundarias y modulación.","Four-part tonal harmony: voice leading, cadences, non-chord tones, secondary dominants and modulation."], k:[["46 habilidades","46 skills"],["Acordes que suenan","Chords that sound"],["Cuatro voces","Four voices"]]},
+ {r:"composicion-musical", sem:2, cr:2, s:"COMP", c:"#3B4A5A", img:"comp", n:["Fundamentos de la composición musical","Foundations of musical composition"], d:["Melodía y notas melódicas, cadencias, acordes extendidos, patrones, modulación y formas para escribir tu propia música.","Melody and melodic tones, cadences, extended chords, patterns, modulation and forms to write your own music."], k:[["41 habilidades","41 skills"],["Escalas y modos","Scales and modes"],["Forma","Form"]]}
+];
+var OIDO = [
+ {r:"auditivo-basico", sem:1, cr:2, s:"OÍDO 1", c:"#1F6FB2", img:"eamb", n:["Entrenamiento auditivo y musical básico","Basic ear and musical training"], d:["Intervalos, escalas y ritmo de oído; canto, dictado y primeros pasos del oído técnico.","Intervals, scales and rhythm by ear; singing, dictation and first steps in technical ear training."], k:[["32 habilidades","32 skills"],["Entrenador a medida","Custom trainer"],["Dictado","Dictation"]]},
+ {r:"auditivo-medio", sem:2, cr:2, s:"OÍDO 2", c:"#0E8A6A", img:"eamm", n:["Entrenamiento auditivo y musical medio","Intermediate ear and musical training"], d:["Dictado melódico, rítmico y armónico, funciones tonales de oído y oído técnico de dinámica y espacio.","Melodic, rhythmic and harmonic dictation, tonal functions by ear and technical ear training for dynamics and space."], k:[["23 habilidades","23 skills"],["Intervalos","Intervals"],["Oído técnico","Technical ear"]]},
+ {r:"auditivo-avanzado", sem:3, cr:2, s:"OÍDO 3", c:"#B23A48", img:"eama", n:["Entrenamiento auditivo y musical avanzado","Advanced ear and musical training"], d:["Ritmos colombianos y latinoamericanos, modos, jazz, forma y escucha crítica de producciones.","Colombian and Latin American rhythms, modes, jazz, form and critical listening to productions."], k:[["36 habilidades","36 skills"],["Clave y amalgamas","Clave and mixed meters"],["Escucha crítica","Critical listening"]]},
+ {r:"audio-perceptual", sem:3, cr:2, s:"AP", c:"#A3E635", img:"ap", osc:1, n:["Oído crítico","Critical listening"], d:["Entrenar el oído técnico del músico-ingeniero con un juego: nivel, afinación, espectro, audio digital, dinámica, espacio, captación, consola y mezcla, en notas y en hercios.","Train the musician-engineer's technical ear with a game: level, tuning, spectrum, digital audio, dynamics, space, capture, console and mix, in notes and in hertz."], k:[["310 niveles","310 levels"],["31 salas","31 rooms"],["Plugins VST3 · AU · WebCLAP","VST3 · AU · WebCLAP plugins"]]}
 ];
 var SONIDO = [
- {r:"audio-digital", s:"DA", c:"#F2A541", img:"da", osc:1, n:["Audio Digital","Digital Audio"], d:["La matemática del audio digital con ejemplos que suenan: muestreo, decibeles, filtros, síntesis y espectro, paso a paso.","The math of digital audio with examples that sound: sampling, decibels, filters, synthesis and spectrum, step by step."], k:[["16 semanas","16 weeks"],["Calculadora que explica","Explaining calculator"],["Pure Data · SuperCollider · Sonic Pi","Pure Data · SuperCollider · Sonic Pi"]]},
- {r:"sonido-en-vivo-y-consolas", s:"CONS", c:"#34D399", img:"cons", osc:1, n:["Sonido en vivo y manejo de consolas","Live sound and console operation"], d:["Una consola digital que suena en el navegador: ganancia, ecualización, dinámica, monitores y la práctica en C++.","A digital console that sounds in the browser: gain, EQ, dynamics, monitors and practice in C++."], k:[["Consola de práctica","Practice console"],["Práctica en C++","C++ practice"],["Escenarios reales","Real scenarios"]]},
- {r:"grabacion-musical", s:"GM", c:"#FB923C", img:"gm", osc:1, n:["Grabación musical","Music recording"], d:["Grabar, editar, mezclar y masterizar con openDAW: sala, micrófonos, fase, comping, mezcla y entrega.","Record, edit, mix and master with openDAW: room, microphones, phase, comping, mixing and delivery."], k:[["17 laboratorios","17 labs"],["openDAW","openDAW"],["Plugins WebCLAP propios","Own WebCLAP plugins"]]},
- {r:"produccion-midi", s:"PM", c:"#F472B6", img:"pm", osc:1, n:["Producción musical MIDI","MIDI music production"], d:["Producir con MIDI desde la primera semana: piano roll, caja de ritmos, arpegiador, acordes, bajos, sinte, sampler y mezcla.","Produce with MIDI from week one: piano roll, drum machine, arpeggiator, chords, bass lines, synth, sampler and mixing."], k:[["14 herramientas","14 tools"],["Caja de ritmos","Drum machine"],["Tu teclado MIDI","Your MIDI keyboard"]]},
- {r:"plataformas-produccion", s:"PPM", c:"#A78BFA", img:"ppm", osc:1, n:["Plataformas de producción musical","Music production platforms"], d:["Producir, ensayar en línea y publicar con plataformas abiertas: openDAW, Strudel, Faust, Jamulus, SonoBus y Faircamp.","Produce, rehearse online and publish with open platforms: openDAW, Strudel, Faust, Jamulus, SonoBus and Faircamp."], k:[["13 laboratorios","13 labs"],["57 plataformas","57 platforms"],["Strudel · Faust","Strudel · Faust"]]},
- {r:"open-sound-control", s:"OSC", c:"#22D3EE", img:"osc", osc:1, n:["Open Sound Control","Open Sound Control"], d:["Hacer sonar los datos y conectar programas por la red: Pure Data, SuperCollider, JUCE, IanniX, Blender, Unity, Logic y señales del cerebro.","Make data sound and connect programs over the network: Pure Data, SuperCollider, JUCE, IanniX, Blender, Unity, Logic and brain signals."], k:[["13 laboratorios","13 labs"],["16 semanas","16 weeks"],["IanniX · JUCE","IanniX · JUCE"]]},
- {r:"audio-perceptual", s:"AP", c:"#A3E635", img:"ap", osc:1, n:["Audio Perceptual","Perceptual Audio"], d:["Entrenar el oído técnico del músico-ingeniero con un juego: nivel, afinación, espectro, audio digital, dinámica, espacio, captación, consola y mezcla, en notas y en hercios.","Train the musician-engineer's technical ear with a game: level, tuning, spectrum, digital audio, dynamics, space, capture, console and mix, in notes and in hertz."], k:[["310 niveles","310 levels"],["31 salas","31 rooms"],["Plugins VST3 · AU · WebCLAP","VST3 · AU · WebCLAP plugins"]]}
+ {r:"audio-digital", sem:1, cr:4, s:"DA", c:"#F2A541", img:"da", osc:1, n:["Audio Digital","Digital Audio"], d:["La matemática del audio digital con ejemplos que suenan: muestreo, decibeles, filtros, síntesis y espectro, paso a paso.","The math of digital audio with examples that sound: sampling, decibels, filters, synthesis and spectrum, step by step."], k:[["16 semanas","16 weeks"],["Calculadora que explica","Explaining calculator"],["Pure Data · SuperCollider · Sonic Pi","Pure Data · SuperCollider · Sonic Pi"]]},
+ {r:"grabacion-musical", sem:2, cr:4, s:"GM", c:"#FB923C", img:"gm", osc:1, n:["Grabación musical","Music recording"], d:["Grabar, editar, mezclar y masterizar con openDAW: sala, micrófonos, fase, comping, mezcla y entrega.","Record, edit, mix and master with openDAW: room, microphones, phase, comping, mixing and delivery."], k:[["17 laboratorios","17 labs"],["openDAW","openDAW"],["Plugins WebCLAP propios","Own WebCLAP plugins"]]},
+ {r:"produccion-midi", sem:2, cr:2, s:"PM", c:"#F472B6", img:"pm", osc:1, n:["Producción musical MIDI","MIDI music production"], d:["Producir con MIDI desde la primera semana: piano roll, caja de ritmos, arpegiador, acordes, bajos, sinte, sampler y mezcla.","Produce with MIDI from week one: piano roll, drum machine, arpeggiator, chords, bass lines, synth, sampler and mixing."], k:[["14 herramientas","14 tools"],["Caja de ritmos","Drum machine"],["Tu teclado MIDI","Your MIDI keyboard"]]},
+ {r:"open-sound-control", sem:2, cr:2, s:"OSC", c:"#22D3EE", img:"osc", osc:1, n:["Open Sound Control","Open Sound Control"], d:["Hacer sonar los datos y conectar programas por la red: Pure Data, SuperCollider, JUCE, IanniX, Blender, Unity, Logic y señales del cerebro.","Make data sound and connect programs over the network: Pure Data, SuperCollider, JUCE, IanniX, Blender, Unity, Logic and brain signals."], k:[["13 laboratorios","13 labs"],["16 semanas","16 weeks"],["IanniX · JUCE","IanniX · JUCE"]]},
+ {r:"plataformas-produccion", sem:3, cr:2, s:"PPM", c:"#A78BFA", img:"ppm", osc:1, n:["Plataformas de producción musical","Music production platforms"], d:["Producir, ensayar en línea y publicar con plataformas abiertas: openDAW, Strudel, Faust, Jamulus, SonoBus y Faircamp.","Produce, rehearse online and publish with open platforms: openDAW, Strudel, Faust, Jamulus, SonoBus and Faircamp."], k:[["13 laboratorios","13 labs"],["57 plataformas","57 platforms"],["Strudel · Faust","Strudel · Faust"]]},
+ {r:"sonido-en-vivo-y-consolas", sem:3, cr:4, s:"CONS", c:"#34D399", img:"cons", osc:1, n:["Sonido en vivo y manejo de consolas","Live sound and console operation"], d:["Una consola digital que suena en el navegador: ganancia, ecualización, dinámica, monitores y la práctica en C++.","A digital console that sounds in the browser: gain, EQ, dynamics, monitors and practice in C++."], k:[["Consola de práctica","Practice console"],["Práctica en C++","C++ practice"],["Escenarios reales","Real scenarios"]]}
 ];
 var INDUSTRIA = [
- {r:"marketing-digital", s:"MKT", c:"#FF5C8A", img:"mkt", osc:1, n:["Marketing digital para las industrias musicales y creativas","Digital marketing for the music and creative industries"], d:["Vender tu música en línea: cliente ideal, marca, precios y licencias, lanzamiento, SEO, contenido, embudo, campañas y tablero de métricas.","Sell your music online: ideal customer, brand, pricing and licenses, release, SEO, content, funnel, campaigns and a metrics dashboard."], k:[["22 laboratorios","22 labs"],["16 tutoriales de sitios","16 site tutorials"],["Embudo y métricas","Funnel and metrics"]]}
+ {r:"marketing-digital", sem:1, cr:2, s:"MKT", c:"#FF5C8A", img:"mkt", osc:1, n:["Marketing digital para las industrias musicales y creativas","Digital marketing for the music and creative industries"], d:["Vender tu música en línea: cliente ideal, marca, precios y licencias, lanzamiento, SEO, contenido, embudo, campañas y tablero de métricas.","Sell your music online: ideal customer, brand, pricing and licenses, release, SEO, content, funnel, campaigns and a metrics dashboard."], k:[["22 laboratorios","22 labs"],["16 tutoriales de sitios","16 site tutorials"],["Embudo y métricas","Funnel and metrics"]]}
 ];
-var MAESTRIA = [
- {r:"diseno-sonoro", s:"DS", c:"#E08A4F", img:"ds", osc:1, n:["Diseño Sonoro","Sound Design"], d:["Una misma puerta, dos bandas sonoras, dos historias. Escuchar, grabar, transformar, programar y defender una obra audiovisual propia.","One door, two soundtracks, two stories. Listen, record, transform, program and defend an audiovisual work of your own."], k:[["6 créditos · 16 semanas","6 credits · 16 weeks"],["13 laboratorios","13 labs"],["TouchDesigner · JUCE","TouchDesigner · JUCE"]]}
+var DISENO = [
+ {r:"diseno-sonoro", sem:3, cr:4, s:"DS", c:"#E08A4F", img:"ds", osc:1, n:["Diseño Sonoro","Sound Design"], d:["Una misma puerta, dos bandas sonoras, dos historias. Escuchar, grabar, transformar, programar y defender una obra audiovisual propia.","One door, two soundtracks, two stories. Listen, record, transform, program and defend an audiovisual work of your own."], k:[["16 semanas","16 weeks"],["13 laboratorios","13 labs"],["TouchDesigner · JUCE","TouchDesigner · JUCE"]]}
 ];
-var CINTA = [["gm","Explorador polar · GM"],["osc","Diseñador de mapeos · OSC"],["ap","Oído Crítico · AP"],["ds","Una imagen, dos bandas · DS"],["x_faust","Faust en el navegador · PPM"],["pm","Caja de ritmos · PM"],["fund","Pentagrama y piano · FUND"],["x_fase","Laboratorio de fase · GM"],["da","Seno y coseno · DA"],["cons","Consola de práctica · CONS"],["ppm","Patrones · PPM"],["eama","Taller de ritmo · OÍDO 3"],["x_sinte","Sintetizador · PM"],["x_sala","Sala acústica · GM"],["x_calc","Calculadora · DA"],["mkt","Embudo · MKT"]];
+// Asignaturas del plan que aún no tienen plataforma (sin r: no llevan enlace).
+var ELECTIVAS = ["Python para Audio Creativo y Arte Sonoro","Pure Data","Sonic Pi","SuperCollider"];
+var ELECTIVAS_EN = ["Python for Creative Audio and Sound Art","Pure Data","Sonic Pi","SuperCollider"];
+var PLAN = [
+ {n:["Teoría musical","Music theory"], cr:6, x:TEORIA},
+ {n:["Oído","Ear training"], cr:8, x:OIDO},
+ {n:["Sonido","Sound"], cr:18, x:SONIDO},
+ {n:["Industria","Industry"], cr:4, x:INDUSTRIA.concat([{sem:1, cr:2, c:"#FF5C8A", n:["Propiedad intelectual","Intellectual property"]}])},
+ {n:["Diseño Sonoro","Sound Design"], cr:4, x:DISENO},
+ {n:["Electivas","Electives"], cr:4, x:[{sem:1, cr:2, c:"#9aa6bd", n:["Electiva","Elective"]},{sem:3, cr:2, c:"#9aa6bd", n:["Electiva","Elective"]}]},
+ {n:["Proyecto","Project"], cr:6, x:[{sem:4, cr:6, c:"#F2A541", n:["Proyecto","Project"]}]}
+];
+var CINTA = [["gm","Explorador polar · GM"],["osc","Diseñador de mapeos · OSC"],["ap","Oído crítico · AP"],["ds","Una imagen, dos bandas · DS"],["x_faust","Faust en el navegador · PPM"],["pm","Caja de ritmos · PM"],["fund","Pentagrama y piano · FUND"],["x_fase","Laboratorio de fase · GM"],["da","Seno y coseno · DA"],["cons","Consola de práctica · CONS"],["ppm","Patrones · PPM"],["eama","Taller de ritmo · OÍDO 3"],["x_sinte","Sintetizador · PM"],["x_sala","Sala acústica · GM"],["x_calc","Calculadora · DA"],["mkt","Embudo · MKT"]];
 
 function esc(t){return String(t).replace(/[&<>"]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m];});}
 function bi(par){return '<span class="es">'+esc(par[0])+'</span><span class="en">'+esc(par[1])+'</span>';}
@@ -287,37 +320,48 @@ function tarjeta(x, papel){
  return '<a class="curso aparecer" style="--c:'+x.c+'" href="'+U+x.r+'/">'+
   '<div class="vista'+(papel?' papel':'')+'"><span class="sigla'+(x.osc?' osc':'')+'">'+esc(x.s)+'</span><img src="img/'+x.img+'.webp" alt="" loading="lazy" decoding="async"></div>'+
   '<div class="cuerpo"><h3>'+bi(x.n)+'</h3><div class="nombre-otro">'+bi([x.n[1],x.n[0]])+'</div><p>'+bi(x.d)+'</p>'+
-  '<div class="chips">'+x.k.map(function(k){return '<span>'+bi(k)+'</span>';}).join("")+'</div>'+
+  '<div class="chips"><span class="plan-chip">'+bi(["Semestre "+x.sem+" · "+x.cr+" créditos","Semester "+x.sem+" · "+x.cr+" credits"])+'</span>'+x.k.map(function(k){return '<span>'+bi(k)+'</span>';}).join("")+'</div>'+
   '<div class="entrar">'+bi(["Entrar a la plataforma","Open the platform"])+' <i>→</i></div></div></a>';
 }
-document.getElementById("teoria").innerHTML = TEORIA.map(function(x){return tarjeta(x,true);}).join("");
-document.getElementById("sonido").innerHTML = SONIDO.map(function(x){return tarjeta(x,false);}).join("");
-document.getElementById("industria").innerHTML = INDUSTRIA.map(function(x){return tarjeta(x,false);}).join("");
-document.getElementById("maestria").innerHTML = MAESTRIA.map(function(x){return tarjeta(x,false);}).join("");
+[["teoria",TEORIA,true],["oido",OIDO,true],["sonido",SONIDO,false],["industria",INDUSTRIA,false],["diseno",DISENO,false]].forEach(function(g){
+ document.getElementById(g[0]).innerHTML = g[1].map(function(x){return tarjeta(x, g[2] && !x.osc);}).join("");
+});
 var cinta = CINTA.concat(CINTA).map(function(c){return '<figure><img src="img/'+c[0]+'.webp" alt="" loading="lazy" decoding="async"><figcaption>'+esc(c[1])+'</figcaption></figure>';}).join("");
 document.getElementById("cinta").innerHTML = cinta;
 
-// mapa de la ruta
+// recorrido académico: áreas × semestres; en pantallas angostas, un bloque por semestre
 (function(){
- var h = '<div></div>';
- for (var s=1;s<=4;s++) h += '<div class="cab">'+bi(["Semestre "+s,"Semester "+s])+'</div>';
- var carriles = [[["Teoría","Theory"],["FUND"],["ARMONÍA"],["COMP"],[]],[["Oído","Ear"],[],["OÍDO 1"],["OÍDO 2"],["OÍDO 3"]]];
- function paso(sig){var x=TEORIA.filter(function(t){return t.s===sig;})[0];return '<a class="paso" style="--c:'+x.c+'" href="'+U+x.r+'/">'+esc(x.s)+'<small>'+bi(x.n)+'</small></a>';}
- carriles.forEach(function(c){h += '<div class="carril">'+bi(c[0])+'</div>'; for (var i=1;i<=4;i++) h += c[i].length ? paso(c[i][0]) : '<div class="vacio"></div>';});
- h += '<div class="carril">'+bi(["Sonido","Sound"])+'</div><div style="grid-column:span 4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">'+
-  SONIDO.map(function(x){return '<a class="paso" style="--c:'+x.c+'" href="'+U+x.r+'/">'+esc(x.s)+'<small>'+bi(x.n)+'</small></a>';}).join("")+'</div>';
- h += '<div class="carril">'+bi(["Industria","Industry"])+'</div><div style="grid-column:span 4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">'+
-  INDUSTRIA.map(function(x){return '<a class="paso" style="--c:'+x.c+'" href="'+U+x.r+'/">'+esc(x.s)+'<small>'+bi(x.n)+'</small></a>';}).join("")+'</div>';
- h += '<div class="carril">'+bi(["Maestría","Master’s"])+'</div><div style="grid-column:span 4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">'+
-  MAESTRIA.map(function(x){return '<a class="paso" style="--c:'+x.c+'" href="'+U+x.r+'/">'+esc(x.s)+'<small>'+bi(x.n)+'</small></a>';}).join("")+'</div>';
- document.getElementById("mapa").innerHTML = h;
+ function creditos(n){return bi([n+" créditos", n+" credits"]);}
+ function paso(x){
+  var dentro = bi(x.n)+'<small>'+creditos(x.cr)+'</small>';
+  return x.r ? '<a class="paso" style="--c:'+x.c+'" href="'+U+x.r+'/">'+dentro+'</a>' : '<div class="paso sin" style="--c:'+x.c+'">'+dentro+'</div>';
+ }
+ var suma = [0,0,0,0,0], h = '<div class="esquina"></div>', s, porSem = ["","","","",""];
+ for (s=1;s<=4;s++) h += '<div class="cab" data-s="'+s+'"></div>';
+ PLAN.forEach(function(a){
+  h += '<div class="carril"><b>'+bi(a.n)+'</b><small>'+creditos(a.cr)+'</small></div>';
+  for (s=1;s<=4;s++){
+   var c = a.x.filter(function(x){return x.sem===s;}).map(function(x){suma[s]+=x.cr; porSem[s]+=paso(x); return paso(x);}).join("");
+   h += '<div class="celda'+(c?'':' nada')+'">'+c+'</div>';
+  }
+ });
+ var total = suma[1]+suma[2]+suma[3]+suma[4];
+ h += '<div class="carril total"><b>'+bi(["Total","Total"])+'</b><small>'+creditos(total)+'</small></div>';
+ for (s=1;s<=4;s++) h += '<div class="celda total">'+creditos(suma[s])+'</div>';
+ var m = "";
+ for (s=1;s<=4;s++) m += '<div class="sem"><h3>'+bi(["Semestre "+s,"Semester "+s])+'<small>'+creditos(suma[s])+'</small></h3>'+porSem[s]+'</div>';
+ var plan = document.getElementById("plan");
+ plan.innerHTML = '<div class="plan-tabla">'+h+'</div><div class="plan-movil">'+m+'<p class="plan-total">'+bi(["Total: "+total+" créditos","Total: "+total+" credits"])+'</p></div>';
+ plan.querySelectorAll(".cab").forEach(function(e){e.innerHTML = bi(["Semestre "+e.dataset.s,"Semester "+e.dataset.s]);});
+ document.getElementById("electivas-es").textContent = ELECTIVAS.join(", ");
+ document.getElementById("electivas-en").textContent = ELECTIVAS_EN.join(", ");
 })();
 
 // idioma
 function idioma(l){
  document.body.setAttribute("data-l", l); document.documentElement.lang = l;
  document.querySelectorAll("[data-idioma]").forEach(function(b){b.setAttribute("aria-pressed", String(b.getAttribute("data-idioma")===l));});
- document.title = l==="en" ? "TSPM · Course platforms" : "TSPM · Plataformas de los cursos";
+ document.title = l==="en" ? "MPSD · Master in Music Production and Sound Design" : "MPSD · Maestría en Producción Musical y Diseño Sonoro";
  try{localStorage.setItem("tspm-inicio-idioma", l);}catch(e){}
 }
 document.querySelectorAll("[data-idioma]").forEach(function(b){b.addEventListener("click",function(){idioma(b.getAttribute("data-idioma"));});});
@@ -347,7 +391,7 @@ document.querySelectorAll("[data-contar]").forEach(function(el){
 // ondas de fondo (colores de los cursos)
 (function(){
  var cv = document.getElementById("ondas"), cx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio||1), W=0, H=0;
- var cols = TEORIA.concat(SONIDO, INDUSTRIA, MAESTRIA).map(function(x){return x.c;});
+ var cols = TEORIA.concat(OIDO, SONIDO, INDUSTRIA, DISENO).map(function(x){return x.c;});
  function medir(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
  medir(); window.addEventListener("resize", medir);
  var visible = true; document.addEventListener("visibilitychange",function(){visible=!document.hidden;});
@@ -368,7 +412,7 @@ document.querySelectorAll("[data-contar]").forEach(function(el){
 // teclado de colores (un solo AudioContext, creado al primer toque)
 (function(){
  var ac = null, cont = document.getElementById("teclas");
- var todos = TEORIA.concat(SONIDO, INDUSTRIA, MAESTRIA), notas = [261.63,293.66,329.63,349.23,392,440,493.88,523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5];
+ var todos = TEORIA.concat(OIDO, SONIDO, INDUSTRIA, DISENO), notas = [261.63,293.66,329.63,349.23,392,440,493.88,523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5];
  todos.forEach(function(x,i){
   var b = document.createElement("button"); b.type="button"; b.style.setProperty("--c", x.c);
   b.setAttribute("aria-label", x.s+" · "+x.n[0]); b.title = x.n[0];
